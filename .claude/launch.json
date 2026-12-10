@@ -2,10 +2,22 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "manutip-frontend",
+      "name": "manutip-api",
+      "runtimeExecutable": "C:/manutip/backend/.venv/Scripts/python.exe",
+      "runtimeArgs": ["-m", "uvicorn", "app.main:app", "--port", "8010", "--reload", "--app-dir", "C:/manutip/backend"],
+      "port": 8010
+    },
+    {
+      "name": "manutip-web",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "dev", "--", "--port", "5174"],
-      "port": 5174
+      "runtimeArgs": ["--prefix", "C:/manutip/frontend", "run", "dev"],
+      "port": 5176
+    },
+    {
+      "name": "manutip-campo",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "C:/manutip/app-campo", "run", "dev"],
+      "port": 5177
     }
   ]
 }

@@ -25,7 +25,7 @@ porque não é exclusiva de um projeto, é o acesso root da VPS inteira.)
 
 ## Rodando localmente (dev)
 
-Frontend do Manutip usa a porta **5174** (5173 já é usada pelo EcoWatt).
+Frontend do Manutip usa a porta **5176** (cada projeto tem porta própria: EcoWatt 5173, PodAPS 5174, QDC 5175, MeuVet 5180).
 Configurado em `.claude/launch.json` e `frontend/vite.config.js`.
 
 Backend local roda na porta **8010** (proxy configurado no vite.config.js).
@@ -35,10 +35,10 @@ cd backend
 uvicorn app.main:app --reload --port 8010
 
 cd frontend
-npm run dev -- --port 5174
+npm run dev -- --port 5176
 ```
 
-App de campo (projeto à parte, perfil OPERACIONAL) usa a porta **5175**,
+App de campo (projeto à parte, perfil OPERACIONAL) usa a porta **5177**,
 servido sob `/campo/` (em dev e produção):
 
 ```bash
@@ -46,7 +46,7 @@ cd app-campo
 npm run dev
 ```
 
-Abre em `http://localhost:5175/campo/` (não em `/`, por causa do `base:
+Abre em `http://localhost:5177/campo/` (não em `/`, por causa do `base:
 "/campo/"` no vite.config.js — precisa bater com o path de produção).
 
 ## Subindo alterações para produção
